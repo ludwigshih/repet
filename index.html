@@ -1763,7 +1763,7 @@ $('#defs').innerHTML=puffDefs();
 $('#splash').innerHTML=logoSVG(40);
 const vf=x=>`<svg viewBox="0 0 240 240" width="250" height="250"><path d="M20 64V40a20 20 0 0 1 20-20h24M176 20h24a20 20 0 0 1 20 20v24M220 176v24a20 20 0 0 1-20 20h-24M64 220H40a20 20 0 0 1-20-20v-24" fill="none" stroke="#22303f" stroke-width="6" stroke-linecap="round"/>${x}</svg>`;
 const sub=(h,x,y)=>h.replace('<svg ',`<svg x="${x}" y="${y}" `);
-const OBV=[[0,"開始拍","選一隻，按一下就打開相機。"],[1.2,"好拍","照著輪廓，放心多拍幾張。"],[4.8,"自動挑好","拍得最好的一張，先幫你選好。"],[7.0,"自動擺好","對話框和貼紙，自己避開臉。"],[8.7,"背景模糊","後面太亂？按一下，牠就跳出來。"],[12.3,"好裝飾","想換就點，帽子自己戴好。"],[16.2,"隨手換","換組合、左右翻轉，一下就好。"],[18.9,"自動對準","換成臉部，照片自己放大對好。"],[21.5,"想改就改","點一下換皇冠，拉一下變大小。"],[25.8,"大標題","加上「小橘人生」，就是牠的封面。"],[29.2,"好記錄","照今天看到的，左右拖一下。"],[32.1,"好上線","照片加故事，一張圖就分享。"]];
+const OBV=[[0,"開始拍","選一隻，按一下就打開相機。"],[3.6,"好拍","照著輪廓，放心多拍幾張。"],[7.2,"自動挑好","拍得最好的一張，先幫你選好。"],[11.3,"自動擺好","對話框和貼紙，自己避開臉。"],[15.1,"背景模糊","後面太亂？按一下，牠就跳出來。"],[19.2,"好裝飾","想換就點，帽子自己戴好。"],[23.1,"隨手換","換組合、左右翻轉，一下就好。"],[26.9,"自動對準","換成臉部，照片自己放大對好。"],[31.0,"想改就改","點一下換皇冠，拉一下變大小。"],[35.3,"大標題","加上「小橘人生」，就是牠的封面。"],[39.1,"好記錄","照今天看到的，左右拖一下。"],[42.7,"做成圖","照片加故事，一張圖就分享。"],[46.7,"好上線","按一下上線，掃一下就認識牠。"]];
 /* 影片先抓成 blob 再播：離線也能看，也避開 Safari 對快取影片的限制 */
 function obShow(){document.querySelectorAll('.obw').forEach(x=>x.remove());const o=document.createElement('div');o.className='sheet obw';
   o.innerHTML=`<div><div class="art"><video muted playsinline autoplay width="720" height="1274" aria-label="領拍怎麼用"></video></div><h2></h2><p></p><div class="dots">${OBV.map(()=>'<i></i>').join('')}</div><div class="duo" style="margin:0"><button class="cta q" onclick="obEnd()">不再出現</button><button class="cta" id="obgo" onclick="obEnd(1)">略過</button></div></div>`;document.body.appendChild(o);
