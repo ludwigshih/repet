@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>領拍 RePet</title><meta name="robots" content="noindex"><meta property="og:title" content="領著你拍，領我回家。"><meta property="og:description" content="來認識一隻正在等家的毛孩"><meta property="og:image" content="https://ludwigshih.github.io/repet/icon-512.png"><link rel="icon" href="../icon-192.png">
+<style>html,body{margin:0;height:100%;background:#f6f5f2;color:#22303f;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}iframe{display:block;border:0;width:100%;height:100vh;height:100dvh}.m{min-height:100vh;box-sizing:border-box;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.m h1{font-size:28px;line-height:1.4;margin:0 0 10px}.m p{font-size:18px;line-height:1.7;margin:0;max-width:20em}.m button{margin-top:22px;font:700 18px/1 inherit;font-family:inherit;padding:16px 28px;border:0;border-radius:14px;background:#ef8a3c;color:#22303f}</style></head>
+<body><div class="m" id="m"><p>正在打開…</p></div>
+<script>
+(function(){
+var K='AIzaSyB6vAJ_WVTznYgot0M8JxloYA-w9gRx4fw',id=(location.search.slice(1).match(/^[a-z0-9]{12}/)||[])[0],m=document.getElementById('m');
+function say(h,p,r){m.textContent='';if(h){var a=document.createElement('h1');a.textContent=h;m.appendChild(a)}var b=document.createElement('p');b.textContent=p;m.appendChild(b);if(r){var c=document.createElement('button');c.textContent='再試一次';c.onclick=function(){location.reload()};m.appendChild(c)}}
+if(!id){say('找不到這一頁','網址可能少了幾個字，請再掃一次 QR Code。');return}
+fetch('https://firestore.googleapis.com/v1/projects/repet-89fc5/databases/(default)/documents/pages/'+id+'?key='+K).then(function(r){if(r.status===404){say('這一頁已經收起來了','想認識其他毛孩，歡迎到收容所走走。');return}if(!r.ok)throw r.status;return r.json().then(function(d){var f=d.fields,n=f.name.stringValue;
+if(f.gone&&f.gone.booleanValue){document.title=n+'回家了';say(n+'已經回家了！','謝謝你想認識'+n+'。還有很多毛孩，也在等一個家。');return}
+document.title=n+'在等你';var i=document.createElement('iframe');i.title=n+'的故事';i.setAttribute('sandbox','allow-scripts allow-popups allow-top-navigation-by-user-activation');i.srcdoc=f.html.stringValue;document.body.replaceChild(i,m)})}).catch(function(){say('現在打不開','請確認網路，或等一下再試。',1)});
+})();
+</script></body></html>
