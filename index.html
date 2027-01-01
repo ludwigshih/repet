@@ -1253,7 +1253,7 @@ function delObs(id){const a=A(),o=a.obs.find(x=>x.id===id);a.obs=a.obs.filter(x=
 /* 右下角浮動按鈕：點開才出現四個選項 */
 function fabDraw(o){let f=$('#fab');if(!f){f=document.createElement('div');f.id='fab';f.className='noprint';document.body.appendChild(f);addEventListener('click',e=>{if(f.classList.contains('o')&&!e.target.closest('#fab'))fabDraw(0)},true);addEventListener('keydown',e=>{if(e.key==='Escape')fabDraw(0)})}
   const a=A();if(!a)return;const M=[['webOpen()',a.won?'check':'upload',a.won?webOld(a)?'更新線上網頁':'已上線':'上線',a.won?'看 QR Code':'陌生人也看得到'],['shareStory(A())','share','分享','傳給朋友'],['exportStory(A())','download','下載網頁','存成一個檔案'],['printA4(A())','print','列印','一張 A4']];
-  f.classList.toggle('o',!!o);f.innerHTML=`<div class="fm" id="fabm" role="menu" ${o?'':'hidden'}>${M.map(([c,i,t,d],k)=>`<button role="menuitem" class="${k?'':'m'}" onclick="fabDraw(0);${c}">${ui(i)}<span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div><button class="fb" data-q="1" aria-haspopup="menu" aria-controls="fabm" aria-expanded="${!!o}" aria-label="${o?'收起':'上線、分享、下載、列印'}" onclick="fabDraw(${o?0:1});sfx('tick')">${ui(o?'x':'upload',26,2)}<span>${o?'收起':'上線'}</span></button>`}
+  f.classList.toggle('o',!!o);f.innerHTML=`<div class="fm" id="fabm" role="menu" ${o?'':'hidden'}>${M.map(([c,i,t,d],k)=>`<button role="menuitem" class="${k?'':'m'}" onclick="fabDraw(0);${c}">${ui(i)}<span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div><button class="fb" data-q="1" aria-haspopup="menu" aria-controls="fabm" aria-expanded="${!!o}" onclick="fabDraw(${o?0:1});sfx('tick')">${ui(o?'x':'upload',26,2)}<span>${o?'收起':'上線'}</span></button>`}
 function renderStory(){
   if(needAnimal())return;
   const a=A();
