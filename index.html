@@ -311,7 +311,10 @@ body.pm4 #a4{display:flex;position:fixed;left:-9999px;top:0}
 #a4 .a4c{display:flex;gap:5mm}#a4 .a4c>div{flex:1;border:.5mm solid #d9dce0;border-radius:4mm;padding:calc(3mm*var(--z)) 5mm}#a4 .a4c i{font-style:normal;font-weight:700;color:#b4560e;font-size:calc(4.4mm*var(--z))}
 #a4 .a4f{display:flex;align-items:center;gap:6mm;border-top:.5mm solid #d9dce0;padding-top:4mm}#a4 .a4f img{width:32mm;height:32mm;image-rendering:pixelated}#a4 .a4f b{font-size:7.5mm}#a4 .a4f p{font-size:5mm;line-height:1.5}#a4 .a4f em{margin-left:auto;align-self:flex-end;font-style:normal;color:#6b7480;font-size:4mm}
 @media print{body.pa4{padding:0!important;margin:0!important;background:#fff!important}body.pa4>*:not(#a4){display:none!important}body.pa4 #a4{display:flex!important}}
-.webb{margin:14px 0 12px}.webv .foot{text-align:center}.webv .foot p{margin:0 0 12px}.webv .cta{display:flex;width:100%;margin-top:10px;text-decoration:none;box-sizing:border-box}.webv .duo{margin:0}.wqr canvas{width:200px;height:200px;image-rendering:pixelated;border-radius:12px}.wu{font-size:14px;word-break:break-all}.webv .wer{color:#9a3d12;font-weight:700}.webv button:disabled{opacity:.5}
+#fab{display:none;position:fixed;z-index:12;right:max(16px,calc(50% - 264px));bottom:calc(88px + env(safe-area-inset-bottom));flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}#fab>*{pointer-events:auto}body:has(#t-story.on .story) #fab,body:has(#t-animals.on #hpn .story) #fab{display:flex}body:has(.sheet,.helpov) #fab{display:none}
+#fab .fb{display:flex;align-items:center;gap:8px;height:56px;padding:0 22px 0 18px;border:0;border-radius:28px;background:#ef8a3c;color:#22303f;font:inherit;font-size:18px;font-weight:700;box-shadow:0 6px 20px rgba(34,48,63,.28)}#fab.o .fb{background:#22303f;color:#f6f5f2}
+#fab .fm{background:#fff;border-radius:16px;padding:8px;box-shadow:0 10px 32px rgba(34,48,63,.3);width:236px;animation:fabu .18s ease-out}#fab .fm[hidden]{display:none}#fab .fm button{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:8px 14px;border:0;border-radius:12px;background:none;color:#22303f;font:inherit;text-align:left}#fab .fm button.m{background:#fbe3cd}#fab .fm button+button{margin-top:4px}#fab .fm b{display:block;font-size:18px;line-height:24px}#fab .fm small{display:block;font-size:14px;line-height:20px;color:#5a6571}
+@keyframes fabu{from{opacity:0;transform:translateY(12px)}}.fabs{height:72px}body:has(#t-story.on) .toast,body:has(#t-story.on) .snk{bottom:calc(160px + env(safe-area-inset-bottom))}.webv .foot{text-align:center}.webv .foot p{margin:0 0 12px}.webv .cta{display:flex;width:100%;margin-top:10px;text-decoration:none;box-sizing:border-box}.webv .duo{margin:0}.wqr canvas{width:200px;height:200px;image-rendering:pixelated;border-radius:12px}.wu{font-size:14px;word-break:break-all}.webv .wer{color:#9a3d12;font-weight:700}.webv button:disabled{opacity:.5}
 </style>
 </head>
 <body>
@@ -775,7 +778,7 @@ function webDraw(){const o=document.querySelector('.webv');if(!o)return;const a=
   else if(web.a)h=`<p>會公開這一頁的照片和文字，任何人掃 QR Code 就能看。其他照片和紀錄留在你的手機。</p>${B('上線','webUp()')}`;
   o.innerHTML=`<div class="foot"><h2>${a.won&&web.sh?n+'已經上線':'讓大家認識'+n}</h2>${web.er?`<p class="wer" role="alert">${esc(web.er)}</p>`:''}${web.st?`<p role="status">${web.st}</p>`:''}${h}<button class="cta q f" ${web.st?'disabled':''} onclick="document.querySelector('.webv').remove()">關閉</button></div>`;
   const q=o.querySelector('.wqr');if(q){const c=qrC(webU(a));if(c)q.appendChild(c)}}
-async function webDo(t,f){if(web.st)return;web.er='';web.st=t;webDraw();try{await f()}catch(e){console.warn(e);web.er=e.code===403?'這隻動物是別的收容所上線的，不能修改。':e.code===429?'今天的免費用量滿了，明天再試。':e.message==='big'?'照片太大，請換一張再試。':/popup-closed|cancelled-popup/.test(e.code)?'':/popup-blocked/.test(e.code)?'瀏覽器擋住了登入視窗，請允許彈出視窗再試。':'沒有成功，請確認網路再試一次。'}web.st='';webDraw();if($('#t-story.on'))renderStory()}
+async function webDo(t,f){if(web.st)return;web.er='';web.st=t;webDraw();try{await f()}catch(e){console.warn(e);web.er=e.code===403?'這隻動物是別的收容所上線的，不能修改。':e.code===429?'今天的免費用量滿了，明天再試。':e.message==='big'?'照片太大，請換一張再試。':/popup-closed|cancelled-popup/.test(e.code)?'':/popup-blocked/.test(e.code)?'瀏覽器擋住了登入視窗，請允許彈出視窗再試。':'沒有成功，請確認網路再試一次。'}web.st='';webDraw();if(!stOn||stOn())renderStory()}
 /* 登入視窗要在按下的當下打開，不能先等別的東西 */
 function webIn(){const p=web.h.signInWithPopup(web.a,new web.h.GoogleAuthProvider());webDo('請在跳出的視窗登入…',async()=>{web.u=(await p).user;await webStaff()})}
 const webOut=()=>webDo('登出中…',async()=>{await web.h.signOut(web.a);web.u=null;web.sh=undefined});
@@ -785,8 +788,9 @@ const webGone=()=>webDo('更新中…',async()=>{const a=A();await webSave(a,'',
 const webDel=()=>webDo('下架中…',async()=>{const a=A();await webApi('DELETE','pages/'+a.wid);a.won=0;save()});
 function webCopy(){const t=webU(A());(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('check','網址複製好了')).catch(()=>{const r=document.createRange();r.selectNodeContents(document.querySelector('.wu'));const s=getSelection();s.removeAllRanges();s.addRange(r)})}
 function storyPage(a){
-  const css=document.querySelector('style').textContent;
-  return `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(a.name)}的故事</title><base target="_top"><style>${css}</style></head><body>${puffDefs()}<main>${storyHTML(a,1)}</main><script>function toggleFit(b){b.classList.toggle('on');var w=b.closest('.fitw'),p=w&&w.querySelector('.fl[data-k="'+b.dataset.k+'"]');if(p)p.hidden=!b.classList.contains('on')}<\/script></body></html>`}
+  const css=document.querySelector('style').textContent,nd=composeStory(a).days,t=new Date(),sp=`<span data-n='${nd}'>${nd}</span>`,pgH=storyHTML(a,1).replace(`這裡第 ${nd} 天`,`這裡第 ${sp} 天`).replace(`已經 ${nd} 天`,`已經 ${sp} 天`).replace(/(今天|\d+ 天前)更新。/,`${t.getFullYear()}/${t.getMonth()+1}/${t.getDate()} 更新。`);
+  return `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(a.name)}的故事</title><base target="_top"><style>${css}
+.story .cover.dec{aspect-ratio:auto;height:auto;background:none;animation:none}</style></head><body>${puffDefs()}<main>${pgH}</main><script>document.querySelectorAll('[data-n]').forEach(function(e){e.textContent=+e.dataset.n+Math.max(0,Math.floor((Date.now()-${Date.now()})/864e5))});function toggleFit(b){b.classList.toggle('on');var w=b.closest('.fitw'),p=w&&w.querySelector('.fl[data-k="'+b.dataset.k+'"]');if(p)p.hidden=!b.classList.contains('on')}<\/script></body></html>`}
 function exportStory(a){const html=storyPage(a);
   const u=URL.createObjectURL(new Blob([html],{type:'text/html'}));const l=document.createElement('a');l.href=u;l.download=`${a.name}-story.html`;l.click();setTimeout(()=>URL.revokeObjectURL(u),2000);
 }
@@ -1246,15 +1250,17 @@ function saveObs(){
 function delObs(id){const a=A(),o=a.obs.find(x=>x.id===id);a.obs=a.obs.filter(x=>x.id!==id);cur.ol=cur.ak=cur.at='';save();render();if(o)snack('trash',()=>{a.obs.push(o);a.obs.sort((x,y)=>x.ts-y.ts);cur.ol='';save();if(obsOn())render()})}
 
 /* ---- 故事 ---- */
+/* 右下角浮動按鈕：點開才出現四個選項 */
+function fabDraw(o){let f=$('#fab');if(!f){f=document.createElement('div');f.id='fab';f.className='noprint';document.body.appendChild(f);addEventListener('click',e=>{if(f.classList.contains('o')&&!e.target.closest('#fab'))fabDraw(0)},true);addEventListener('keydown',e=>{if(e.key==='Escape')fabDraw(0)})}
+  const a=A();if(!a)return;const M=[['webOpen()',a.won?'check':'upload',a.won?webOld(a)?'更新線上網頁':'已上線':'上線',a.won?'看 QR Code':'陌生人也看得到'],['shareStory(A())','share','分享','傳給朋友'],['exportStory(A())','download','下載網頁','存成一個檔案'],['printA4(A())','print','列印','一張 A4']];
+  f.classList.toggle('o',!!o);f.innerHTML=`<div class="fm" id="fabm" role="menu" ${o?'':'hidden'}>${M.map(([c,i,t,d],k)=>`<button role="menuitem" class="${k?'':'m'}" onclick="fabDraw(0);${c}">${ui(i)}<span><b>${t}</b><small>${d}</small></span></button>`).join('')}</div><button class="fb" data-q="1" aria-haspopup="menu" aria-controls="fabm" aria-expanded="${!!o}" aria-label="${o?'收起':'上線、分享、下載、列印'}" onclick="fabDraw(${o?0:1});sfx('tick')">${ui(o?'x':'upload',26,2)}<span>${o?'收起':'上線'}</span></button>`}
 function renderStory(){
   if(needAnimal())return;
   const a=A();
   if(onHome()?cur.vnew:!cur.sv||cur.sv.id!==a.id||Date.now()-cur.sv.t>10000){cur.vnew=0}cur.sv={id:a.id,t:Date.now()};
   $(onHome()?'#hpn':'#t-story').innerHTML=`${onHome()?'':bar('story')+'<div class="noprint">'+pickRow()+'</div>'}
-  ${alertCard(a)}<div class="card">${storyHTML(a)}</div>
-  <div class="noprint webb"><button class="cta f" onclick="webOpen()">${ui(a.won?'check':'share')}${a.won?webOld(a)?'更新線上的網頁':'已上線，看 QR Code':'上線，讓陌生人也看得到'}</button></div>
-  <div class="acts noprint"><button class="cta2" onclick="shareStory(A())">${ui('share')}分享</button><button class="cta2" onclick="exportStory(A())">${ui('download')}下載網頁</button><button class="cta2" onclick="printA4(A())">${ui('print')}列印</button></div>`;
-  storyLive(a);
+  ${alertCard(a)}<div class="card">${storyHTML(a)}</div><div class="fabs noprint"></div>`;
+  storyLive(a);fabDraw();
 }
 
 /* ============ 每頁底部說明 ============ */
